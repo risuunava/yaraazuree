@@ -9,7 +9,7 @@ import Projects from './components/Projects';
 import Writings from './components/Writings';
 import Footer from './components/Footer';
 import DetailOverlay from './components/DetailOverlay';
-import { LanguageProvider, useLanguage } from './LanguageContext';
+import { LanguageProvider } from './LanguageContext';
 import LanguageSwitch from './components/LanguageSwitch';
 import type { Project, Writing } from './types';
 
@@ -67,7 +67,6 @@ const CustomCursor = () => {
 const ScrollContent = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollRange, setScrollRange] = useState(0);
-  const { t } = useLanguage();
 
   const [selectedItem, setSelectedItem] = useState<Project | Writing | null>(null);
   const [selectedType, setSelectedType] = useState<'project' | 'writing' | null>(null);

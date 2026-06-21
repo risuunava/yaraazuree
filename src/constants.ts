@@ -55,4 +55,40 @@ export const writings: Writing[] = [
     readTime: "4 min",
     link: "https://s.shopee.co.id/6fdpVHYejS",
   },
+    {
+    id: 2,
+    title: {
+      id: "Sedalam Lautan",
+      en: "Deep as the Ocean"
+    },
+    excerpt: {
+      id: "Novel yang mengangkat kisah tentang cinta, persahabatan, kehilangan, dan kenangan yang tetap hidup layaknya luasnya lautan.",
+      en: "A novel that tells the story of love, friendship, loss, and memories that remain as alive as the vastness of the ocean."
+    },
+    content: {
+      id: "Rasanya kala aku menyelami lautan ini, aku seperti pulang padamu. Sungguh, aku ingin pulang padamu. Pujangga kasihku. Tapi kemana aku harus pulang, jika rumahku telah menemukan tempat berpulangnya? Kemana aku harus melangkah untuk menemukan sosokmu?",
+      en: "It feels like when I dive into this ocean, I'm coming home to you. Truly, I want to come home to you. My beloved poet. But where should I go home, if my home has found its place of return? Where should I go to find your figure?"
+    },
+    date: "2026-04-10",
+    readTime: "4 min",
+    link: "#",
+  },
+      {
+    id: 3,
+    title: {
+      id: "28 Jalan Menuju Pulang",
+      en: "28 Ways to Go Home"
+    },
+    excerpt: {
+      id: "Novel yang mengisahkan perjalanan menemukan makna rumah, penerimaan, dan harapan di tengah berbagai persimpangan kehidupan.",
+      en: "A novel that tells the story of a journey to find the meaning of home, acceptance, and hope amidst various crossroads in life."
+    },
+    content: {
+      id: "Hidup adalah bagian singkat dari perjalanan menuju pulang. Di dalamnya pasti menyimpan banyak ujian juga keberkahan. Kita sebagai manusia hendaknya mempersiapkan diri sejak sekarang.",
+      en: "Life is a short journey home. It certainly holds many trials and blessings. We as humans should prepare ourselves now."
+    },
+    date: "2026-04-10",
+    readTime: "4 min",
+    link: "#",
+  },
 ];
