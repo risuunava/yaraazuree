@@ -11,6 +11,9 @@ import Footer from './components/Footer';
 import DetailOverlay from './components/DetailOverlay';
 import { LanguageProvider } from './LanguageContext';
 import LanguageSwitch from './components/LanguageSwitch';
+import { Routes, Route, useNavigate } from 'react-router-dom';
+import Login from './pages/Login';
+import AdminRoute from './pages/Admin';
 import type { Project, Writing } from './types';
 
 // ── Custom Cursor ──────────────────────────────────────────────
@@ -119,7 +122,7 @@ const ScrollContent = () => {
   return (
     <div
       style={{ height: `${scrollRange + window.innerHeight}px` }}
-      className="bg-paper relative"
+      className="bg-paper relative cursor-none"
     >
       <CustomCursor />
       <LanguageSwitch />
@@ -175,9 +178,27 @@ const ScrollContent = () => {
 
 // ── App Root ───────────────────────────────────────────────────
 function App() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Listen for Ctrl + Y
+      if (e.ctrlKey && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        navigate('/login');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [navigate]);
+
   return (
     <LanguageProvider>
-      <ScrollContent />
+      <Routes>
+        <Route path="/" element={<ScrollContent />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/admin/*" element={<AdminRoute />} />
+      </Routes>
     </LanguageProvider>
   );
 }

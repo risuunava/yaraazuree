@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../LanguageContext';
-import { OWNER } from '../constants';
+import { OWNER as fallbackOwner } from '../constants';
+import { useOwner } from '../hooks/useFirestore';
 
 const About = () => {
   const { t } = useLanguage();
+  const { owner } = useOwner();
+  const data = owner || fallbackOwner;
+
   return (
     <section className="min-w-screen w-screen h-[100dvh] flex flex-col justify-center p-12 md:p-20 shrink-0 border-r border-accent">
       <div className="max-w-2xl">
@@ -28,7 +32,7 @@ const About = () => {
           transition={{ delay: 0.2 }}
           className="font-sans text-ink-muted font-light leading-relaxed text-base md:text-lg"
         >
-          {t(OWNER.bio.en, OWNER.bio.id)}
+          {t(data.bio.en, data.bio.id)}
         </motion.p>
       </div>
     </section>

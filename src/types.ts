@@ -4,6 +4,7 @@ export interface LocalizedString {
 }
 
 export interface Project {
+  firestoreId?: string;
   id: number;
   title: LocalizedString;
   description: LocalizedString;
@@ -14,6 +15,7 @@ export interface Project {
 }
 
 export interface Writing {
+  firestoreId?: string;
   id: number;
   title: LocalizedString;
   excerpt: LocalizedString;
@@ -21,4 +23,13 @@ export interface Writing {
   date: string;
   readTime: string;
   link?: string;
+}
+
+export interface OwnerData {
+  name: string;
+  role: LocalizedString;
+  bio: LocalizedString;
+  email: string;
+  instagram: string;
+  shop: string;
 }

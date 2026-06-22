@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../LanguageContext';
-import { projects } from '../constants';
+import { projects as fallbackProjects } from '../constants';
+import { useProjects } from '../hooks/useFirestore';
 import type { Project } from '../types';
 
 interface Props {
@@ -9,6 +10,9 @@ interface Props {
 
 const Projects = ({ onSelect }: Props) => {
   const { t } = useLanguage();
+  const { projects: dbProjects, loading } = useProjects();
+  const data = (dbProjects.length > 0 || !loading) ? dbProjects : fallbackProjects;
+
   return (
     <section className="min-w-max h-[100dvh] flex flex-col justify-center px-12 md:px-20 shrink-0 border-r border-accent">
       <motion.p
@@ -19,7 +23,7 @@ const Projects = ({ onSelect }: Props) => {
         {t('Journey', 'Perjalanan')}
       </motion.p>
       <div className="flex gap-8 items-start">
-        {projects.map((project, i) => (
+        {data.map((project, i) => (
           <motion.div
             key={project.id}
             initial={{ opacity: 0, y: 20 }}

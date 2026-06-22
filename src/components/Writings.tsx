@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../LanguageContext';
-import { writings } from '../constants';
+import { writings as fallbackWritings } from '../constants';
+import { useWritings } from '../hooks/useFirestore';
 import type { Writing } from '../types';
 
 interface Props {
@@ -9,8 +10,11 @@ interface Props {
 
 const Writings = ({ onSelect }: Props) => {
   const { t } = useLanguage();
+  const { writings: dbWritings, loading } = useWritings();
+  const data = (dbWritings.length > 0 || !loading) ? dbWritings : fallbackWritings;
+
   return (
-    <section className="min-w-screen w-screen h-[100dvh] flex flex-col justify-center p-12 md:p-20 shrink-0 border-r border-accent">
+    <section className="min-w-max h-[100dvh] flex flex-col justify-center px-12 md:px-20 shrink-0 border-r border-accent">
       <motion.p
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -18,15 +22,15 @@ const Writings = ({ onSelect }: Props) => {
       >
         {t('Writings', 'Tulisan')}
       </motion.p>
-      <div className="flex flex-col gap-8 max-w-xl">
-        {writings.map((writing, i) => (
+      <div className="grid grid-rows-2 grid-flow-col gap-x-12 gap-y-4">
+        {data.map((writing, i) => (
           <motion.div
             key={writing.id}
             initial={{ opacity: 0, x: -10 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1 }}
             onClick={() => onSelect(writing)}
-            className="group cursor-pointer border-b border-accent pb-8"
+            className="w-80 md:w-[26rem] group cursor-pointer border-t border-accent pt-6 hover:bg-accent/5 transition-colors p-4 -ml-4 rounded"
           >
             <div className="flex justify-between items-start mb-3">
               <h3 className="font-serif text-2xl text-ink font-light group-hover:text-ink-muted transition-colors">
